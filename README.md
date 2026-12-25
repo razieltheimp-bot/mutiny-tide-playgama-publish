@@ -22,6 +22,10 @@ Mutiny Tide, packaged for publishing on Playgama.
 - Short portrait phones: the tutorial tip no longer covers the Sound button.
 - Ads: the game re-reads the platform's pause state twice a second, and if the platform still holds the game a few seconds after an ad has ended it shows a "Tap to continue" button. `qa/stuck.js` simulates that case.
 
+## Changes in 1.0.2
+
+- The dock-departure ad is requested about 0.7 seconds after the Leave tap instead of inside it, the same way the ship-lost ad already worked. `qa/dock.js` checks this.
+
 ## Running the smoke test
 
 ```
@@ -29,4 +33,6 @@ cd qa
 npm install
 node serve.js ../game &
 node smoke.js
+node stuck.js
+node dock.js
 ```
