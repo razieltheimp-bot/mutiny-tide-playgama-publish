@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mutiny Tide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+<style>@font-face{font-family:"Pirata One";font-weight:400;src:url(fonts/pirata.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(fonts/sans500.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(fonts/sans700.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(fonts/sans800.woff2) format("woff2")}html,body,canvas,button{-webkit-touch-callout:none}#title .in{transition:opacity .2s}#boot{height:14px;border-radius:7px;background:#10303a66;overflow:hidden}#boot b{display:block;height:100%;width:4%;background:var(--gold);transition:width .2s}.load .box,.load #bHow{display:none}
+#coach{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(340px,calc(100vw - 24px));background:var(--gold);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:17px;text-align:center;pointer-events:auto;box-shadow:0 6px 24px #0005;z-index:3}#coach button{background:transparent;color:var(--ink);min-height:44px;padding:4px 12px;font-size:15px;text-decoration:underline;display:block;margin:2px auto -6px}@media(max-width:759px){#coach{top:auto;bottom:auto;top:276px}.tch #coach{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 268px)}}@media(min-width:760px){body:not(.tch) #feed{margin-top:96px}}@media(max-width:900px){.tch #coach{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 268px)}}@media(max-height:480px){#coach,.tch #coach{top:auto;bottom:12px;width:min(290px,34vw);font-size:15px;line-height:1.25}#rt:not(.big),#rt:not(.big) #mini{width:74px;font-size:12px}#rt:not(.big) #mini{height:74px;width:74px}}
+@media(max-height:480px){html #title{padding:12px clamp(16px,4vw,50px)}html #title .in{width:100%;display:grid;grid-template-columns:1fr min(340px,46vw);column-gap:28px;align-content:center}html #title h1{font-size:clamp(48px,11vw,84px);align-self:end}html #title p{grid-column:1;margin:8px 0 0;font-size:16px}html #title .box,html #title #boot{grid-column:2;grid-row:1/4;align-self:center}#dng{display:none}}
+body:not(.tch) #fire{display:none}</style>
+<style>
+:root{color-scheme:light;--ink:#10303a;--sail:#fdf8ea;--red:#c8272f;--sea:#0f7f8a;--gold:#f6b81c;--line:#10303a26}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--ink);font:500 16px/1.4 "Alegreya Sans",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:700 16px/1.15 "Alegreya Sans",system-ui,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.r{background:var(--red)}button.g{background:var(--gold);color:var(--ink)}button.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button:disabled{opacity:.4;cursor:default;filter:none}
+h1,h2{font-family:"Pirata One",serif;font-weight:400;margin:0;line-height:1}
+input{font:700 18px "Alegreya Sans",sans-serif;padding:10px 12px;min-height:46px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="The sea"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;align-items:center;padding:20px clamp(16px,6vw,90px);overflow:auto;touch-action:auto}
+#title .in{width:min(400px,100%);margin:auto 0}
+#title h1{font-size:clamp(64px,13vw,124px);color:var(--sail);text-shadow:0 5px 0 #0a4b56,0 12px 30px #0006;line-height:.82}
+#title p{color:#fff;font-size:18px;margin:14px 0 18px;text-shadow:0 1px 6px #0a4b56}
+.box{background:var(--sail);border-radius:16px;padding:16px;display:grid;gap:10px;box-shadow:0 14px 40px #0005}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box label{font-weight:700;font-size:15px}
+#msg{font-weight:700;color:var(--red);font-size:15px}#msg:empty{display:none}
+</style>
+<div id="title" class="load"><div class="in"><h1>Mutiny Tide</h1>
+<p>Rob the West Worchester Trading Company blind. Keep your crew happy, or they'll rob you.</p>
+<div id="boot"><b></b></div><div class="box"><label for="nm">Captain's name</label><input id="nm" maxlength="14" autocomplete="off" placeholder="Captain">
+<button class="r" id="bSolo">Set sail</button>
+<div id="msg" role="status"></div>
+<button class="o" id="bHow">How to play</button></div></div></div>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}
+#st{position:absolute;left:10px;top:10px;width:196px;background:#fdf8eaee;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px}.bar i{display:block;height:11px;background:#10303a22;border-radius:6px;overflow:hidden}.bar b{display:block;height:100%;border-radius:6px;background:var(--ink)}
+#st .ln{display:flex;justify-content:space-between;white-space:nowrap;letter-spacing:-.01em}
+#rt{position:absolute;right:10px;top:10px;width:132px;text-align:right}
+#mini{width:132px;height:132px;border-radius:12px;display:block;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 3px #fdf8ea}
+#rt.big{z-index:2;width:min(86vw,72vh)}#rt.big #mini{width:min(86vw,72vh);height:min(86vw,72vh)}
+#heat{margin-top:8px}#heat,#dng{color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 4px #0a4b56}
+#feed{position:absolute;left:50%;transform:translateX(-50%);top:14px;width:min(440px,calc(100vw - 380px));display:grid;gap:5px;justify-items:center}
+#feed div{background:#10303ae0;color:#fff;border-radius:8px;padding:5px 12px;font-weight:700;font-size:15px;text-align:center}
+#feed .bad{background:#c8272fee}#feed .good{background:#f6b81c;color:var(--ink)}
+#obj{position:absolute;left:12px;bottom:12px;color:#fff;font-weight:700;text-shadow:0 1px 4px #0a4b56;max-width:300px;font-size:15px}
+#pad{position:absolute;right:12px;bottom:14px;display:grid;grid-template-columns:auto auto;gap:8px;justify-items:end;align-items:end}
+#pad button{pointer-events:auto;box-shadow:0 3px 10px #0004}
+#act,#ord,#abil{grid-column:1/3}#fire{width:86px;height:86px;border-radius:50%;font-size:20px;grid-row:span 2}
+#stick{position:absolute;left:12px;bottom:max(16px,env(safe-area-inset-bottom));width:116px;height:116px;background:#10303a55;border-radius:50%;border:3px solid #ffffff88}#stick b{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fffc}
+#mnu{position:absolute;left:10px;top:172px;display:flex;flex-wrap:wrap;max-width:calc(100vw - 20px);gap:6px}#mnu .new{background:var(--gold);color:var(--ink)}#mnu button{pointer-events:auto;padding:6px 11px;min-height:44px;font-size:14px;background:#10303acc}
+@media(max-width:760px){#st{width:180px;font-size:13px}#rt:not(.big){width:104px}#rt:not(.big) #mini{width:104px;height:104px}#feed{top:226px;width:calc(100vw - 24px)}#obj{bottom:auto;top:auto;left:12px;bottom:14px;max-width:37vw;font-size:13px}.bar{grid-template-columns:46px 1fr}}
+@media(max-height:480px){#feed{top:10px;width:calc(100vw - 330px)}#mnu{top:168px}}
+.tch #obj{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px);max-width:40vw}@media(max-height:480px){.tch #obj{left:142px;bottom:14px;max-width:26vw}}
+</style>
+<div id="hud" class="hide">
+<div id="st"></div><div id="mnu"><button id="bCap" class="hide">Captains</button><button id="bSnd">Sound on</button><button id="bCode" class="hide"></button><button id="bChat" class="hide">Chat</button></div>
+<div id="rt"><canvas id="mini" width="420" height="420" aria-label="Map, tap to enlarge"></canvas><div id="heat"></div><div id="dng"></div></div>
+<div id="feed" role="status"></div><div id="obj"></div>
+<div id="pad"><button id="act" class="g hide"></button><button id="ord" class="hide"></button><button id="abil" class="g hide"></button><button id="ammo">Round</button><button id="fire" class="r">Fire</button><button id="patch">Patch hull</button></div>
+<div id="stick" class="hide"><b></b></div><div id="coach" class="hide"></div></div>
+
+<style>
+#dl{position:fixed;inset:0;background:#0a3b45aa;display:grid;place-items:center;padding:12px;touch-action:auto}
+#dl>div{background:var(--sail);border-radius:18px;width:min(620px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:18px;touch-action:pan-y;box-shadow:0 20px 60px #0007}
+#dl h2{font-size:38px;margin-bottom:6px}#dl p{margin:6px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.row small{display:block;font-size:14px;opacity:.8}.row button{flex:none}
+.btns{display:grid;gap:8px;margin-top:12px}.btns.three{grid-template-columns:repeat(3,1fr)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:800}.vs i{display:block;height:16px;border-radius:8px;background:#10303a22;overflow:hidden}.vs b{display:block;height:100%;background:var(--ink);transition:width .3s}.vs .e b{background:var(--red)}
+.tell{background:var(--ink);color:#fff;border-radius:12px;padding:14px;font-size:19px;font-weight:700;margin:12px 0;text-align:center}
+.tm{height:6px;background:#10303a22;border-radius:3px;overflow:hidden}.tm b{display:block;height:100%;background:var(--gold)}
+.loot{font-size:22px;font-weight:800;display:grid;gap:4px;margin:10px 0}.relic{background:var(--gold);border-radius:12px;padding:12px;font-weight:700}
+.pair{display:flex;gap:6px;flex:none}.pair button{padding:8px 10px;font-size:15px}@media(max-width:430px){.pair{display:grid}}
+.pip{display:flex;gap:4px;margin-top:5px}.pip i{width:22px;height:6px;border-radius:3px;background:#10303a26}.pip i.y{background:var(--gold)}
+.up{background:#10303a;color:#fff;border-radius:14px;padding:14px;margin:12px 0;display:grid;gap:8px}.up small{font-size:14px}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.cmp span{display:flex;justify-content:space-between;font-size:15px}
+.sq{background:#10303a12;border-radius:14px;padding:12px;margin:10px 0;display:grid;gap:4px}.sq>b{font-size:19px}.sq small,.rp small{font-size:14px;display:block}.wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wrap button{padding:8px 11px;font-size:15px}.out{background:var(--gold);border-radius:10px;padding:9px 12px;font-weight:700;margin-top:4px}
+.rp{border-left:6px solid var(--red);padding:4px 0 4px 10px;margin:8px 0}.rp.y{border-color:#3f9b4f}.lo{color:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{padding:8px 11px}
+</style>
+<div id="dl" class="hide" role="dialog" aria-modal="true"><div id="db"></div></div>
+
+
+<script src="boot.js"></script></body></html>

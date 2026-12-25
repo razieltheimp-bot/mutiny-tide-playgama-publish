@@ -1,0 +1,23 @@
+{
+  "advertisement": {
+    "interstitial": {
+      "placementFallback": "port_departure",
+      "placements": [
+        {
+          "id": "port_departure"
+        },
+        {
+          "id": "ship_lost"
+        }
+      ]
+    },
+    "rewarded": {
+      "placementFallback": "better_loot",
+      "placements": [
+        {
+          "id": "better_loot"
+        }
+      ]
+    }
+  }
+}
