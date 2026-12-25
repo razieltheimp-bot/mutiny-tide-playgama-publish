@@ -20,7 +20,13 @@ input{font:700 18px "Alegreya Sans",sans-serif;padding:10px 12px;min-height:46px
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>
+/* Short landscape phones: keep the menu, messages and tips clear of the joystick and the action buttons. */
+@media(max-height:480px){html #mnu{top:10px;left:216px;flex-wrap:nowrap;max-width:calc(100vw - 316px)}html #feed{top:64px}.tch #coach{left:142px;transform:none;bottom:12px;width:min(290px,calc(100vw - 388px))}}
+/* Short portrait phones: the tip sits between the menu row and the action buttons. */
+@media(max-width:759px) and (min-height:481px) and (max-height:640px){.tch #coach{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 178px)}}
+</style>
+</head><body>
 <canvas id="c" aria-label="The sea"></canvas>
 
 <style>

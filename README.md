@@ -16,9 +16,11 @@ Mutiny Tide, packaged for publishing on Playgama.
 - Covers and listing form are filled in.
 - Published for qualification on 2026-12-25: https://playgama.ai/play/7sxg5czqclndk4 (temporary link until the game reaches the catalog)
 
-## Known issues in 1.0.0
+## Changes in 1.0.1
 
-On the smallest phone screen in landscape (568×320) the Sound button overlaps the joystick, and the tutorial tip covers part of the Round shot and Patch hull buttons until dismissed.
+- Short landscape phones: the Sound button no longer sits on the joystick, and the tutorial tip no longer covers the Round shot and Patch hull buttons.
+- Short portrait phones: the tutorial tip no longer covers the Sound button.
+- Ads: the game re-reads the platform's pause state twice a second, and if the platform still holds the game a few seconds after an ad has ended it shows a "Tap to continue" button. `qa/stuck.js` simulates that case.
 
 ## Running the smoke test
 

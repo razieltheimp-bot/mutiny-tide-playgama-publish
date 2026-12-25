@@ -9,7 +9,19 @@ const flush=now=>{if(!dirty||!now&&performance.now()-wrT<10000)return;dirty=fals
 const store={get(k){try{return SAVE[k]===undefined?null:JSON.parse(SAVE[k])}catch{return null}},set(k,v){try{const j=JSON.stringify(v);if(SAVE[k]!==j){SAVE[k]=j;dirty=true}}catch{}}};setInterval(()=>flush(false),1000);
 /* The platform can silence or pause the game: ads, tab switches, its own buttons. */
 let hold=!!bridge.platform.isPaused,quietP=bridge.platform.isAudioEnabled===false;const still=()=>hold||document.hidden;
-bridge.platform.on(bridge.EVENT_NAME.PAUSE_STATE_CHANGED,p=>{hold=!!p;keys={};snd()});bridge.platform.on(bridge.EVENT_NAME.AUDIO_STATE_CHANGED,on=>{quietP=!on;snd()});
+const setHold=p=>{p=!!p;if(p)freed=false;else document.getElementById('resume')?.classList.add('hide');if(p===hold)return;hold=p;keys={};snd()};
+bridge.platform.on(bridge.EVENT_NAME.PAUSE_STATE_CHANGED,p=>setHold(p));
+/* Safety net so an ad can never leave the game frozen: re-read the pause state in case its event was missed, and if the
+ platform still holds the game a few seconds after an ad has ended, offer the player a button to carry on. */
+let freed=false,adOpen=false,adAt=0,adDone=0;
+{const rs=document.createElement('button');rs.id='resume';rs.className='g hide';rs.textContent='Tap to continue';rs.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;font-size:20px;padding:16px 26px;box-shadow:0 10px 40px #0008';document.body.append(rs);
+ rs.addEventListener('click',()=>{freed=true;rs.classList.add('hide');hold=false;keys={};snd()});
+ const adState=s=>{if(s==='loading'||s==='opened'){adOpen=true;adAt=performance.now()}else{adOpen=false;adDone=performance.now()}};
+ try{bridge.advertisement.on(bridge.EVENT_NAME.INTERSTITIAL_STATE_CHANGED,adState);bridge.advertisement.on(bridge.EVENT_NAME.REWARDED_STATE_CHANGED,adState)}catch{}
+ setInterval(()=>{let p=hold;try{p=!!bridge.platform.isPaused}catch{}const n=performance.now();
+  if(adOpen&&n-adAt>15000){let o=false;try{o=bridge.advertisement.interstitialState==='opened'||bridge.advertisement.rewardedState==='opened'}catch{}if(!o){adOpen=false;adDone=n}}
+  if(!p){freed=false;setHold(false);return}if(freed)return;if(!hold)setHold(true);
+  if(!adOpen&&adDone&&n-adDone>2500&&!document.hidden)rs.classList.remove('hide')},500)}bridge.platform.on(bridge.EVENT_NAME.AUDIO_STATE_CHANGED,on=>{quietP=!on;snd()});
 const word=m=>{try{Promise.resolve(bridge.platform.sendMessage(m)).catch(()=>{})}catch{}};
 
 /* ---------- DATA ---------- */
