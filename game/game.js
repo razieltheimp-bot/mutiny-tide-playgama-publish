@@ -147,8 +147,11 @@ const vol=()=>mute||quietP||still()?0:.95,snd=()=>{if(!ac)return;mg.gain.cancelS
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};save();flush(true)}snd()});
 addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running'&&!still())ac.resume().catch(()=>{})},true);
 function audio(){if(ac)return;try{ac=new(window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.gain.value=vol();const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=5;mg.connect(cp).connect(ac.destination);mus=ac.createGain();mus.gain.value=0;mus.connect(mg);
- for(const k in window.__snd)ac.decodeAudioData(window.__snd[k].slice(0),b=>{BUF[k]=b;if(LOOP[k])loopOn(k)},()=>{})}catch{ac=null}}
-function loopOn(k){const n=ac.createBufferSource(),g=ac.createGain(),[a,l]=LOOP[k];n.buffer=BUF[k];n.loop=true;n.loopStart=a;n.loopEnd=a+l;g.gain.value=k==='sea'?.5:k==='sail'?1:0;n.connect(g).connect(k==='sea'?mg:mus);n.start(0,a);tg[k]=g}
+ for(const k in window.__snd)sndDecode(k)}catch{ac=null}}
+/* Sounds keep arriving after the title screen is up; boot.js calls this for each one. */
+function sndDecode(k){if(!ac||BUF[k]||!window.__snd[k])return;try{ac.decodeAudioData(window.__snd[k].slice(0),b=>{if(BUF[k])return;BUF[k]=b;if(LOOP[k])loopOn(k)},()=>{})}catch{}}
+window.__sndIn=sndDecode;
+function loopOn(k){const n=ac.createBufferSource(),g=ac.createGain(),[a,l]=LOOP[k];n.buffer=BUF[k];n.loop=true;n.loopStart=a;n.loopEnd=a+l;g.gain.value=k==='sea'?.5:k===(tune||'sail')?(k==='battle'?.9:1):0;n.connect(g).connect(k==='sea'?mg:mus);n.start(0,a);tg[k]=g}
 function musicTick(){if(!ac||ac.state!=='running')return;const t=ac.currentTime,on=music&&!mute;mus.gain.setTargetAtTime(on?.5:0,t,.2);const w=alive()&&quiet<5?'battle':'sail';if(w!==tune){tune=w;tg.sail?.gain.setTargetAtTime(w==='sail'?1:0,t,.5);tg.battle?.gain.setTargetAtTime(w==='battle'?.9:0,t,.4)}}
 setInterval(musicTick,250);
 function play(k,v=1,rate=1){if(!ac||mute||still()||!BUF[k])return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=BUF[k];n.playbackRate.value=rate;g.gain.value=v;n.connect(g).connect(mg);n.start()}

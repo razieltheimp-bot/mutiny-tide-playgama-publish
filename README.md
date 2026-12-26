@@ -26,6 +26,11 @@ Mutiny Tide, packaged for publishing on Playgama.
 
 - The dock-departure ad is requested about 0.7 seconds after the Leave tap instead of inside it, the same way the ship-lost ad already worked. `qa/dock.js` checks this.
 
+## Changes in 1.0.3
+
+- The title screen no longer waits for the 1.3 MB of sounds. Only the fonts and `game.js` hold it up; sounds load behind it, smallest first, and are decoded as they arrive. On a simulated slow phone connection (1.6 Mbit/s) the title screen appears in about 2 s instead of 8.6 s. `qa/load.js` times this and `qa/sound.js` checks late sounds still play.
+- The build reports its version to Playgama (`bridge.gameVersion`), so errors can be told apart by build.
+
 ## Running the smoke test
 
 ```
@@ -35,4 +40,6 @@ node serve.js ../game &
 node smoke.js
 node stuck.js
 node dock.js
+node load.js
+node sound.js
 ```
