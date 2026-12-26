@@ -12,9 +12,9 @@ Mutiny Tide, packaged for publishing on Playgama.
 ## Playgama state
 
 - Game id: `cmy39wgkg1md6id0h1pzhp7zg` (draft)
-- Archive: `mutiny-tide-1.0.0`, id `cmy39zlwx0z2ohh0hrqbpgxzc`, build check passed, Bridge 2.5.3
+- Live archive: `mutiny-tide-1.0.2`, id `cmy3w13o40njqlb0hltwgnu5t`, build check passed, Bridge 2.5.3 (earlier: 1.0.0 `cmy39zlwx0z2ohh0hrqbpgxzc`, 1.0.1 `cmy3lwpdh096xl90hy4ai8isg`)
 - Covers and listing form are filled in.
-- Published for qualification on 2026-12-25: https://playgama.ai/play/7sxg5czqclndk4 (temporary link until the game reaches the catalog)
+- Published for qualification on 2026-12-25, updated to 1.0.2 on 2026-12-26: https://playgama.ai/play/7sxg5czqclndk4 (temporary link until the game reaches the catalog)
 
 ## Changes in 1.0.1
 
