@@ -825,6 +825,8 @@ setInterval(()=>{if(alive()&&!still())coach()},300);
 ents=[];balls=[];parts=[];q=[];
 const msg=t=>$('msg').textContent=t,busy=b=>$('bSolo').disabled=b;
 $('bSolo').onclick=()=>{audio();mkMe();begin('solo')};
+/* Enter starts the game from the title screen, from the name box too. */
+addEventListener('keydown',e=>{if(e.key==='Enter'&&role==='title'&&!modal&&!e.repeat&&!$('title').classList.contains('load')&&!$('bSolo').disabled&&(document.activeElement===document.body||document.activeElement===$('nm'))){e.preventDefault();$('bSolo').click()}});
 $('bHow').onclick=()=>{how()};
 let lt=performance.now(),ht=0,mt=0,svT=0;
 function frame(dt,render){dt=min(dt,.25);const solo=modal?.solo&&role==='solo';if(!solo)for(let r=dt;r>0;r-=.034)step(min(r,.034));else T+=0;

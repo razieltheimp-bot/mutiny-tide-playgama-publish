@@ -3,7 +3,7 @@ const BR=fs.readFileSync(require('path').join(__dirname,'node_modules/@playgama/
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
  async function run(name,opts,touch){const ctx=await b.newContext(opts);const p=await ctx.newPage();const errs=[],ext=[];
   p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text().slice(0,200))});
-  await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://localhost:8765'))return r.continue();if(u.includes('bridge.playgama.com/v2/stable/playgama-bridge.js'))return r.fulfill({contentType:'text/javascript',body:BR});ext.push(u.slice(0,120));r.abort()});
+  await p.emulateMedia({reducedMotion:'reduce'});await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://localhost:8765'))return r.continue();if(u.includes('bridge.playgama.com/v2/stable/playgama-bridge.js'))return r.fulfill({contentType:'text/javascript',body:BR});ext.push(u.slice(0,120));r.abort()});
   await p.goto('http://localhost:8765/');await p.waitForSelector('#bSolo',{state:'visible',timeout:40000});await p.waitForTimeout(800);
   await p.screenshot({path:name+'-1title.png'});
   const info=await p.evaluate(()=>({platform:bridge.platform.id,dev:bridge.device.type,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,sh:document.documentElement.scrollHeight,ch:document.documentElement.clientHeight}));

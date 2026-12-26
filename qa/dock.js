@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const BR=fs.readFileSync(path.join(__dirname,'node_modules/@playgama/bridge/dist/playgama-bridge.js'),'utf8');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://localhost:8765'))return r.continue();if(u.includes('playgama-bridge.js'))return r.fulfill({contentType:'text/javascript',body:BR});r.abort()});
+ await p.emulateMedia({reducedMotion:'reduce'});await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://localhost:8765'))return r.continue();if(u.includes('playgama-bridge.js'))return r.fulfill({contentType:'text/javascript',body:BR});r.abort()});
  await p.goto('http://localhost:8765/');await p.waitForSelector('#bSolo',{state:'visible'});await p.click('#bSolo');await p.waitForTimeout(1200);
  await p.evaluate(()=>{window.__sup=bridge.advertisement.isInterstitialSupported;try{Object.defineProperty(bridge.advertisement,'isInterstitialSupported',{get:()=>true,configurable:true})}catch(e){window.__sup='ERR '+e.message}window.__ads=[];bridge.advertisement.showInterstitial=w=>{window.__ads.push([w,Math.round(performance.now())])}});
  await p.keyboard.press('f');await p.waitForTimeout(800);const inPort=await p.isVisible('#px');

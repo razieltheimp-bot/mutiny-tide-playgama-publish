@@ -25,6 +25,10 @@ input{font:700 18px "Alegreya Sans",sans-serif;padding:10px 12px;min-height:46px
 @media(max-height:480px){html #mnu{top:10px;left:216px;flex-wrap:nowrap;max-width:calc(100vw - 316px)}html #feed{top:64px}.tch #coach{left:142px;transform:none;bottom:12px;width:min(290px,calc(100vw - 388px))}}
 /* Short portrait phones: the tip sits between the menu row and the action buttons. */
 @media(max-width:759px) and (min-height:481px) and (max-height:640px){.tch #coach{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 178px)}}
+/* Title screen: the play button comes first and is the biggest thing in the box; the name is optional and sits below. */
+html #title #bSolo{font-size:26px;min-height:68px;animation:callout 1.6s ease-in-out infinite}html #title .box label{margin-top:12px;font-size:14px;opacity:.8}
+@keyframes callout{50%{transform:scale(1.04);box-shadow:0 0 0 8px #c9273033}}@media(prefers-reduced-motion:reduce){html #title #bSolo{animation:none}}
+@media(max-height:400px){html #title #bSolo{min-height:56px;font-size:22px}html #title .box label{margin-top:6px}}
 </style>
 </head><body>
 <canvas id="c" aria-label="The sea"></canvas>
@@ -40,10 +44,10 @@ input{font:700 18px "Alegreya Sans",sans-serif;padding:10px 12px;min-height:46px
 </style>
 <div id="title" class="load"><div class="in"><h1>Mutiny Tide</h1>
 <p>Rob the West Worchester Trading Company blind. Keep your crew happy, or they'll rob you.</p>
-<div id="boot"><b></b></div><div class="box"><label for="nm">Captain's name</label><input id="nm" maxlength="14" autocomplete="off" placeholder="Captain">
-<button class="r" id="bSolo">Set sail</button>
+<div id="boot"><b></b></div><div class="box"><button class="r" id="bSolo">Play</button>
 <div id="msg" role="status"></div>
-<button class="o" id="bHow">How to play</button></div></div></div>
+<button class="o" id="bHow">How to play</button>
+<label for="nm">Captain's name (optional)</label><input id="nm" maxlength="14" autocomplete="off" enterkeyhint="go" placeholder="Captain"></div></div></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none}

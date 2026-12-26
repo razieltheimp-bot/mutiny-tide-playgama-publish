@@ -1,7 +1,7 @@
 // Bridge first, then saved progress, then fonts and the game, then game_ready. Sounds load in the background.
 (async()=>{
  const bar=document.querySelector('#boot b'),pc=v=>{bar.style.width=v+'%';try{bridge.setGameLoadingProgress(Math.round(v))}catch{}},wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
- try{bridge.gameVersion='1.0.3'}catch{}
+ try{bridge.gameVersion='1.0.4'}catch{}
  try{await bridge.initialize()}catch(e){console.warn('Bridge',e)}
  pc(8);window.__save={};
  try{let v=await wait(bridge.storage.get('mutiny-tide',false),8000);if(typeof v==='string')v=JSON.parse(v);if(v&&typeof v==='object')window.__save=v}catch{}

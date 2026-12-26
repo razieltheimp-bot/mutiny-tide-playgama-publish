@@ -31,6 +31,11 @@ Mutiny Tide, packaged for publishing on Playgama.
 - The title screen no longer waits for the 1.3 MB of sounds. Only the fonts and `game.js` hold it up; sounds load behind it, smallest first, and are decoded as they arrive. On a simulated slow phone connection (1.6 Mbit/s) the title screen appears in about 2 s instead of 8.6 s. `qa/load.js` times this and `qa/sound.js` checks late sounds still play.
 - The build reports its version to Playgama (`bridge.gameVersion`), so errors can be told apart by build.
 
+## Changes in 1.0.4
+
+- Title screen: a large "Play" button comes first (it was "Set sail", below the name box), the captain's name is marked optional and sits below, and Enter starts the game. `qa/enter.js` checks the Enter key; `qa/titleshot.js` takes the screenshots.
+- The tests turn off animations (`reducedMotion`) because the Play button pulses.
+
 ## Running the smoke test
 
 ```
@@ -42,4 +47,5 @@ node stuck.js
 node dock.js
 node load.js
 node sound.js
+node enter.js
 ```
