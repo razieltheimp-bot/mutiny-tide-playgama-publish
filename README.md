@@ -45,6 +45,17 @@ Mutiny Tide, packaged for publishing on Playgama.
 - Not built yet: the three companies' own islands and win conditions, and anything in "you run the company" mode.
 - `qa/firms.js` tests this against a debug copy of the game that exposes its internals; the comment at the top of the script's run block in this README shows how to make one.
 
+## Changes in 1.2.0: nemeses
+
+Adapted from the Deviant system of the owner's other game. The code is the `NEMESES` block in `game/game.js`.
+
+- An enemy captain who sinks you, or throws your boarding party back, is promoted and remembered, even in the next game (saved under the `nem` key). Company captains become Commodore, Admiral, then Grand Admiral; pirates become Dread Captain, Sea Lord, then Pirate King.
+- A nemesis comes back to hunt you with one more ship under their flag per rank, a bigger ship of their own from the second rank, and 25% more strength per rank. A third-rank nemesis follows you into every sea; the others wait in the sea where they last beat you.
+- Their name shows in yellow, orange or red. Sinking or boarding one removes them for good and pays a bounty.
+- At most eight are remembered; the lowest-ranked is dropped. The title screen lists the three worst.
+- Solo play only. Forts, town guards, raiders, ferries and the flagship boss never become nemeses.
+- `qa/nemesis.js` tests the life cycle against a debug copy that also exposes `hitMe,hurt,nemCome,nemL,nemT,kn,clear,towns,mineT`.
+
 ## Running the smoke test
 
 ```
