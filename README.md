@@ -47,7 +47,7 @@ Mutiny Tide, packaged for publishing on Playgama.
 
 ## Changes in 1.2.0: nemeses
 
-Uploaded to Playgama as archive `cmy7rv90i04qmkm0hs93x6nlr` (build check passed, not published yet). It includes the 1.1.0 companies; the separate 1.1.0 archive is `cmy7rcsp103khkm0hiltq2stg`.
+Uploaded to Playgama as archive `cmy7rv90i04qmkm0hs93x6nlr` (build check passed; published for qualification 2026-12-28 21:18 UTC and now the live build). It includes the 1.1.0 companies; the separate 1.1.0 archive is `cmy7rcsp103khkm0hiltq2stg`.
 
 Adapted from the Deviant system of the owner's other game. The code is the `NEMESES` block in `game/game.js`.
 
