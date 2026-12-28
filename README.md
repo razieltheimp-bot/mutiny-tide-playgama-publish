@@ -36,6 +36,15 @@ Mutiny Tide, packaged for publishing on Playgama.
 - Title screen: a large "Play" button comes first (it was "Set sail", below the name box), the captain's name is marked optional and sits below, and Enter starts the game. `qa/enter.js` checks the Enter key; `qa/titleshot.js` takes the screenshots.
 - The tests turn off animations (`reducedMotion`) because the Play button pulses.
 
+## Changes in 1.1.0: four trading companies (step 1)
+
+- Three new companies join West Worchester (red): Northmoor Whaling & Fur Company (blue, north), Eastreach Silk & Tea Concern (green, east) and South Carrow Sugar & Rum Syndicate (orange, south). All are defined in `FIRMS` near the top of `game/game.js`.
+- Their merchants sail the home sea from the first minute (about half the traders there) and are the main traders in the seas in their own direction. Escorts, port patrols and hunters fly the local company's colour.
+- Northmoor merchants have 30% more hull and are 12% slower; Eastreach merchants have 20% less hull and are 18% faster.
+- Three new goods: whale oil, furs and tea. Each company's merchants carry their own cargo. Taking a Carrow merchant gives extra morale.
+- Not built yet: the three companies' own islands and win conditions, and anything in "you run the company" mode.
+- `qa/firms.js` tests this against a debug copy of the game that exposes its internals; the comment at the top of the script's run block in this README shows how to make one.
+
 ## Running the smoke test
 
 ```
@@ -49,3 +58,5 @@ node load.js
 node sound.js
 node enter.js
 ```
+
+`firms.js` needs a debug copy: copy `game/` somewhere, and in that copy's `game.js` add `window.__dbg={get ents(){return ents},get me(){return me},get fight(){return fight},startBoard,FIRMS,KINDS,closeDlg};` just before the final `})()`, then serve that copy and run `node firms.js`.
