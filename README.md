@@ -47,6 +47,8 @@ Mutiny Tide, packaged for publishing on Playgama.
 
 ## Changes in 1.2.0: nemeses
 
+Uploaded to Playgama as archive `cmy7rv90i04qmkm0hs93x6nlr` (build check passed, not published yet). It includes the 1.1.0 companies; the separate 1.1.0 archive is `cmy7rcsp103khkm0hiltq2stg`.
+
 Adapted from the Deviant system of the owner's other game. The code is the `NEMESES` block in `game/game.js`.
 
 - An enemy captain who sinks you, or throws your boarding party back, is promoted and remembered, even in the next game (saved under the `nem` key). Company captains become Commodore, Admiral, then Grand Admiral; pirates become Dread Captain, Sea Lord, then Pirate King.
