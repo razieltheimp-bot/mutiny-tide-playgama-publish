@@ -73,3 +73,7 @@ node enter.js
 ```
 
 `firms.js` needs a debug copy: copy `game/` somewhere, and in that copy's `game.js` add `window.__dbg={get ents(){return ents},get me(){return me},get fight(){return fight},startBoard,FIRMS,KINDS,closeDlg};` just before the final `})()`, then serve that copy and run `node firms.js`.
+
+## Promo video
+
+`promo/mutiny-tide-promo.mp4` is a 25-second vertical (1080x1920) clip for TikTok, Reels and Shorts, made from the game's own footage, fonts and battle music. `promo/record.js` records a staged take from a debug copy of the game; `promo/build.sh` cuts it and adds the captions.
