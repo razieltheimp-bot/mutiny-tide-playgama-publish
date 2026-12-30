@@ -801,7 +801,22 @@ function draw(){const sx=(random()-.5)*shake,sy=(random()-.5)*shake;g.setTransfo
  for(const p of parts){const f=p.t/p.m;if(p.k===1){g.strokeStyle=`rgba(255,255,255,${f})`;g.lineWidth=2.5;g.beginPath();g.arc(p.x,p.y,16*(1-f)+3,0,TAU);g.stroke()}else if(p.k===2){g.fillStyle=`rgba(244,240,230,${.6*f})`;g.beginPath();g.arc(p.x,p.y,p.r*(1.9-f),0,TAU);g.fill()}else if(p.k===3){g.globalAlpha=f;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*.6);g.globalAlpha=1}}
  // wind arrow and off-screen Company town pointer
  if(alive()&&me){g.setTransform(dpr,0,0,dpr,0,0);const wx=vw<760?vw-62:vw-76,wy=vw<760?190:216;g.save();g.translate(wx,wy+8);g.rotate(wind);g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(-18,0);g.lineTo(12,0);g.stroke();g.beginPath();g.moveTo(20,0);g.lineTo(8,-7);g.lineTo(8,7);g.fill();g.restore()}}
-function demo(){const cx=cam.x,cy=cam.y;const p=vw>760?{x:cx+vw/zm*.2,y:cy+20,k:2.3}:{x:cx+vw/zm*.12,y:cy-vh/zm*.36,k:1.3};ship(p.x,p.y+sin(T)*5,-.45+.04*sin(T*.8),104*p.k*.8,CP(0),{guns:9,sail:1});const q=vw>760?{x:cx+vw/zm*.4,y:cy-vh/zm*.3}:{x:cx-vw/zm*.3,y:cy+vh/zm*.42};ship(q.x,q.y,-.7,90,CM,{guns:4,sail:1});if(random()<.3)parts.push({k:0,x:p.x-cos(-.45)*100*p.k*.42,y:p.y+sin(.45)*100*p.k*.42,vx:-30,vy:16,t:2.4,m:2.4,r:11})}
+/* Title-screen scene: your ship takes a merchant from each company in turn. It only draws; no game state is touched.
+ Each cycle lasts DMC seconds: the merchant sails in, three broadsides land, it goes down and the gold floats up. */
+const DMC=8.5,DMF=[3,4.3,5.6];let dmN=-1,dmH=1,dmB=[],dmS=0;
+function demo(){const cx=cam.x,cy=cam.y,low=vh<=480&&vw>vh,wide=vw>900&&!low,tall=low||!wide&&vh>vw,A=tall?-1.25:-.45,p=wide?{x:cx+vw/zm*.2,y:cy+20,k:2.3}:low?{x:cx-vw/zm*.4,y:cy+vh/zm*.33,k:.8}:tall?{x:cx-vw/zm*.2,y:cy-vh/zm*.405,k:vw>600?1.5:1.1}:{x:cx+vw/zm*.12,y:cy-vh/zm*.36,k:1.3},a=A+.04*sin(T*.8),L=104*p.k*.8,py=p.y+sin(T)*5;
+ if(random()<.3)parts.push({k:0,x:p.x-cos(A)*100*p.k*.42,y:p.y-sin(A)*100*p.k*.42,vx:-cos(A)*34,vy:-sin(A)*34,t:2.4,m:2.4,r:tall?7:11});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){ship(p.x,py,a,L,CP(0),{guns:9,sail:1});const q=wide?{x:cx+vw/zm*.4,y:cy-vh/zm*.3}:{x:cx-vw/zm*.3,y:cy+vh/zm*.42};ship(q.x,q.y,-.7,90,CM,{guns:4,sail:1});return}
+ const n=floor(T/DMC),t=T-n*DMC,f=n%4,side=wide?(n%2?1:-1):1,sd=a+side*PI/2,d=low?vw/zm*.17:tall?vw/zm*.4:min(wide?250:150,vh/zm*.3),ML=wide?120:tall?74*p.k:84,MA=tall&&!low?A+PI:A,col=f?firmPal(f,0):CM;
+ if(n!==dmN){dmN=n;dmH=1;dmS=0;dmB=[]}
+ const tx=p.x+cos(sd)*d,ty=p.y+sin(sd)*d,e=1-min(1,t/2.6),back=e*e*(wide?900:620),mx=tx-cos(MA)*back,my=ty-sin(MA)*back,gone=t>DMF[2]+.35;
+ for(let i=0;i<3;i++)if(dmS===i&&t>=DMF[i]){dmS++;for(let j=0;j<5;j++){const o=(j/4-.5)*L*.6,x=p.x+cos(a)*o+cos(sd)*L*.14,y=py+sin(a)*o+sin(sd)*L*.14,h=atan2(my+sin(MA)*(j/4-.5)*ML*.7-y,mx+cos(MA)*(j/4-.5)*ML*.7-x);dmB.push({x,y,vx:cos(h)*440,vy:sin(h)*440,l:(d-L*.14)/440,at:t+j*.04});puff(x+cos(sd)*8,y+sin(sd)*8,sd)}}
+ if(!gone){if(random()<.25&&e>.02)parts.push({k:0,x:mx-cos(MA)*ML*.45,y:my-sin(MA)*ML*.45,vx:-cos(MA)*22,vy:-sin(MA)*22,t:1.8,m:1.8,r:tall?6:8});ship(mx,my,MA,ML,col,{guns:4,sail:clamp(e*3+.3,.3,1),sails:40+60*dmH});if(e<.5){if(!tall)tag(mx,my-ML*.55-18,`${FIRMS[f].s} Merchantman`,'#fff',wide?15:12);hbar(mx,my-ML*.55-8,ML*.6,dmH,'#e8504f')}}
+ else if(t<DMF[2]+2.4)tag(tx,ty-(t-DMF[2])*26,`+${[140,230,260,190][f]} gold`,'#f6b81c',wide?22:17);
+ ship(p.x,py,a,L,CP(0),{guns:9,sail:1});
+ for(const b of dmB){if(t<b.at||b.l<=0)continue;const dt=1/60;b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;g.fillStyle='#16130f';g.beginPath();g.arc(b.x,b.y,wide?4.5:3.5,0,TAU);g.fill();
+  if(b.l<=0){dmH=max(0,dmH-.068);for(let i=0;i<5;i++)parts.push({k:3,x:b.x,y:b.y,vx:rnd(-90,90),vy:rnd(-90,90),t:rnd(.3,.7),m:.7,r:rnd(2,5),c:'#7a4a22'});
+   if(dmS===3&&dmB.every(o=>o.l<=0))for(let i=0;i<26;i++)parts.push({k:i%3?3:2,x:tx+rnd(-ML/3,ML/3),y:ty+rnd(-ML/3,ML/3),vx:rnd(-120,120),vy:rnd(-120,120),t:rnd(.7,2),m:2,r:rnd(4,13),c:pick(['#7a4a22','#5c3517','#f3e9c9'])})}}}
 const mc=$('mini'),mx=mc.getContext('2d');
 function drawMap(){const big=$('rt').classList.contains('big');let sp=5600,X0=me.x-sp/2,Y0=me.y-sp/2;if(big){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const z of world.reg){const{X,Y}=gen(z);a=min(a,X);b=min(b,Y);c=max(c,X+W);d=max(d,Y+W)}sp=max(c-a,d-b)+600;X0=(a+c-sp)/2;Y0=(b+d-sp)/2}const k=420/sp,many=sp>W*2.6;for(const i of isl)if(i.c&&hypot(i.x-me.x,i.y-me.y)>5000)i.c=null;
  mx.setTransform(1,0,0,1,0,0);mx.fillStyle='#0a3f49';mx.fillRect(0,0,420,420);for(const z of world.reg){const{X,Y}=gen(z);mx.fillStyle='#0f7480';mx.fillRect((X-X0)*k,(Y-Y0)*k,W*k+1,W*k+1);if(big){mx.strokeStyle='#ffffff22';mx.lineWidth=1;mx.strokeRect((X-X0)*k,(Y-Y0)*k,W*k,W*k)}}
@@ -857,10 +872,14 @@ function coach(){const el=$('coach'),n=store.get('coach')|0;$('obj').classList.t
 setInterval(()=>{if(alive()&&!still())coach()},300);
 ents=[];balls=[];parts=[];q=[];
 const msg=t=>$('msg').textContent=t,busy=b=>$('bSolo').disabled=b;
-$('bSolo').onclick=()=>{audio();mkMe();begin('solo')};
+/* What visitors do on the title screen, sent as anonymous counts: nothing that identifies anyone. */
+const stat=(n,d)=>{try{bridge.analytics.send(n,d)}catch{}},tT0=performance.now(),tSec=()=>round((performance.now()-tT0)/1e3);let tHow=false,tDone=false;
+for(const n of[5,15,40])setTimeout(()=>{if(role==='title'&&!tDone&&!document.hidden)stat('title_waiting',{sec:n,how_opened:tHow})},n*1e3);
+const tLeft=()=>{if(role==='title'&&!tDone){tDone=true;stat('title_left',{sec:tSec(),how_opened:tHow,name_typed:!!$('nm').value})}};addEventListener('pagehide',tLeft);document.addEventListener('visibilitychange',()=>{if(document.hidden)tLeft()});
+$('bSolo').onclick=()=>{if(role==='title'&&!tDone){tDone=true;stat('title_play_tapped',{sec:tSec(),how_opened:tHow,name_typed:!!$('nm').value})}audio();mkMe();begin('solo')};
 /* Enter starts the game from the title screen, from the name box too. */
 addEventListener('keydown',e=>{if(e.key==='Enter'&&role==='title'&&!modal&&!e.repeat&&!$('title').classList.contains('load')&&!$('bSolo').disabled&&(document.activeElement===document.body||document.activeElement===$('nm'))){e.preventDefault();$('bSolo').click()}});
-$('bHow').onclick=()=>{how()};
+$('bHow').onclick=()=>{if(role==='title'&&!tHow){tHow=true;stat('title_how_opened',{sec:tSec()})}how()};
 let lt=performance.now(),ht=0,mt=0,svT=0;
 function frame(dt,render){dt=min(dt,.25);const solo=modal?.solo&&role==='solo';if(!solo)for(let r=dt;r>0;r-=.034)step(min(r,.034));else T+=0;
  if(fight&&!fight.lock){const f=1-(performance.now()-fight.t0)/fight.L;const b=$('tmr');if(b)b.style.width=max(0,f)*100+'%';if(f<=0)clash(null)}

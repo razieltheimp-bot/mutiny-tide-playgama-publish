@@ -65,6 +65,12 @@ Archive `cmy9gs9931w25kn0h659asfx2`, published for qualification 2026-12-30 01:3
 - iPads identify themselves as Macs by default, so the Bridge reports `desktop` and the game gave them keyboard controls with no joystick. A "desktop" whose only pointer is a finger now gets touch controls. Real desktops are unchanged.
 - `qa/ipados.js` checks this; `qa/tablet.js` checks layout at iPad Mini and iPad Pro 11 sizes in both orientations.
 
+## Changes in 1.3.0: title screen
+
+- The title screen now plays a looping sea battle behind the menu: your ship takes a merchant from each of the four companies in turn (sails in, three broadsides, sinks, gold floats up). It is `demo()` in `game/game.js`, draws only, and has four layouts: wide, tall (phones and upright tablets), short sideways phones, and in-between sizes. With "reduce motion" on, the old still scene is shown.
+- Anonymous title-screen events through `bridge.analytics.send`: `title_waiting` (at 5, 15 and 40 seconds if still there), `title_how_opened`, `title_play_tapped` and `title_left`, each with the seconds spent and whether How to play was opened.
+- `qa/titlescene.js` screenshots the scene at six sizes and lists the events sent.
+
 ## Running the smoke test
 
 ```
