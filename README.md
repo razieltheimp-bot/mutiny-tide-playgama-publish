@@ -60,6 +60,8 @@ Adapted from the Deviant system of the owner's other game. The code is the `NEME
 
 ## Changes in 1.2.1: iPads
 
+Archive `cmy9gs9931w25kn0h659asfx2`, published for qualification 2026-12-30 01:39 UTC and now the live build.
+
 - iPads identify themselves as Macs by default, so the Bridge reports `desktop` and the game gave them keyboard controls with no joystick. A "desktop" whose only pointer is a finger now gets touch controls. Real desktops are unchanged.
 - `qa/ipados.js` checks this; `qa/tablet.js` checks layout at iPad Mini and iPad Pro 11 sizes in both orientations.
 
