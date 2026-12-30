@@ -67,6 +67,8 @@ Archive `cmy9gs9931w25kn0h659asfx2`, published for qualification 2026-12-30 01:3
 
 ## Changes in 1.3.0: title screen
 
+Archive `cmyaam1wc2c1qjw0hg350nx8b`, published for qualification 2026-12-30 15:47 UTC and now the live build.
+
 - The title screen now plays a looping sea battle behind the menu: your ship takes a merchant from each of the four companies in turn (sails in, three broadsides, sinks, gold floats up). It is `demo()` in `game/game.js`, draws only, and has four layouts: wide, tall (phones and upright tablets), short sideways phones, and in-between sizes. With "reduce motion" on, the old still scene is shown.
 - Anonymous title-screen events through `bridge.analytics.send`: `title_waiting` (at 5, 15 and 40 seconds if still there), `title_how_opened`, `title_play_tapped` and `title_left`, each with the seconds spent and whether How to play was opened.
 - `qa/titlescene.js` screenshots the scene at six sizes and lists the events sent.
