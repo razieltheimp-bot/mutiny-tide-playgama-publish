@@ -58,6 +58,11 @@ Adapted from the Deviant system of the owner's other game. The code is the `NEME
 - Solo play only. Forts, town guards, raiders, ferries and the flagship boss never become nemeses.
 - `qa/nemesis.js` tests the life cycle against a debug copy that also exposes `hitMe,hurt,nemCome,nemL,nemT,kn,clear,towns,mineT`.
 
+## Changes in 1.2.1: iPads
+
+- iPads identify themselves as Macs by default, so the Bridge reports `desktop` and the game gave them keyboard controls with no joystick. A "desktop" whose only pointer is a finger now gets touch controls. Real desktops are unchanged.
+- `qa/ipados.js` checks this; `qa/tablet.js` checks layout at iPad Mini and iPad Pro 11 sizes in both orientations.
+
 ## Running the smoke test
 
 ```
